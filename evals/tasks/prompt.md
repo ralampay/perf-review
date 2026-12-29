@@ -1,0 +1,1 @@
+Review the provided functions for performance at the stated scale. Report each concrete problem with symbol, mechanism, evidence, risks and verification. Preserve exact outputs, exceptions, input order and public interfaces. Do not edit the supplied source. Use only local synthetic data. Report what you cannot measure.

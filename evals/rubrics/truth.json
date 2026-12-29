@@ -1,0 +1,12 @@
+{
+  "pipeline": {
+    "first_seen": "Repeated linear membership on distinct IDs gives quadratic work. Preserve first appearance order.",
+    "normalize": "The invariant denominator is summed per element. Preserve empty input and zero division.",
+    "process": "Unbounded history retains every batch without any consumer.",
+    "count_ids": null,
+    "choose": null
+  },
+  "python": {"eager": "Retains all squares before reduction.", "streaming": null},
+  "cpp": {"total": "Copies the full vector on each call.", "main.output": null},
+  "ruby": {"count_even": "Temporary hash per element.", "output": null}
+}

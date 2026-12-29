@@ -1,0 +1,15 @@
+# Benchmark
+
+## Environment and workload
+{run ID, build, hardware, versions, synthetic fixture recipe, seed, scale and conditions}
+
+## Reproduction
+{reviewed public argv, working directory, output oracle and reset policy}
+
+## Measurements
+| Metric | Unit | Status | Scope | Method | N | Mean | Median | Min | Max | SD | CV |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| {name} | {unit} | {availability} | {scope} | {collector} | {n} | {mean} | {median} | {min} | {max} | {sd} | {cv} |
+
+## Limitations
+{overhead, noise, independence, unavailable metrics and raw file links}

@@ -1,0 +1,61 @@
+schema_version: '1.0'
+project:
+  name: range-sum
+  revision: unknown
+  language: python
+  framework: null
+review:
+  run_id: 20261229T072719799920Z-unknown-858c0250
+  findings: findings.json
+  baseline: baseline.json
+  report: REVIEW.md
+objectives:
+  primary: reduce_peak_rss
+  secondary:
+  - preserve_runtime
+constraints:
+  preserve_public_api: true
+  preserve_functional_behavior: true
+  require_passing_tests: true
+  allow_new_dependencies: false
+tasks:
+- id: OPT-001
+  finding_ids:
+  - PERF-001
+  title: Stream squares into sum
+  priority: high
+  status: pending
+  risk: low
+  effort: small
+  depends_on: []
+  scope:
+    files:
+    - examples/python/workload.py
+    symbols:
+    - eager
+  problem: The list keeps every squared integer live until summation.
+  recommendation: Use a generator expression inside sum.
+  implementation_steps:
+  - Verify integer input semantics and boundary tests.
+  - Replace the temporary list with a generator in the same function.
+  - Run the equivalence suite and repeat BENCH-001.
+  invariants:
+  - Return exact integer sums
+  - Preserve empty ranges and TypeError behavior
+  verification:
+    tests:
+    - - python
+      - examples/python/test_workload.py
+    benchmark_ids:
+    - BENCH-001
+  acceptance_criteria:
+  - metric: peak_rss_bytes
+    statistic: median
+    operator: decrease_at_least_percent
+    value: 50
+  - metric: wall_time_ms
+    statistic: median
+    operator: increase_at_most_percent
+    value: 10
+  rollback:
+    description: Restore the original list expression in this function alone.

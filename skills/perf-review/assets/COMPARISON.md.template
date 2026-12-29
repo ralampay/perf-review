@@ -1,0 +1,42 @@
+# Performance Optimization Results
+
+## Summary
+{task outcomes and cumulative decision}
+
+## Experimental Environment
+{equivalence and differences}
+
+## Changes Implemented
+{task IDs and isolated experiments}
+
+## Correctness Results
+{commands and evidence}
+
+## Benchmark Comparison
+| Metric | Baseline | Optimized | Improvement | Status |
+|--------|----------|-----------|-------------|--------|
+| {name and unit} | {before} | {after} | {supported gain} | {status} |
+
+## Allocation Comparison
+{counts and bytes}
+
+## Memory Consumption Comparison
+{peak, retained and device memory}
+
+## Runtime Comparison
+{wall, CPU, latency and throughput}
+
+## Statistical Reliability
+{noise and intervals}
+
+## Acceptance Criteria
+{targets, observations and gates per task}
+
+## Performance Regressions
+{regressions and countermetrics}
+
+## Remaining Opportunities
+{limitations and open questions}
+
+## Final Recommendation
+{adopt, revert or gather evidence}

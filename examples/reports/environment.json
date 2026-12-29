@@ -1,0 +1,21 @@
+{
+  "run_id": "20261229T072719799920Z-unknown-858c0250",
+  "timestamp": "2026-12-29T07:27:19.799920+00:00",
+  "os": "Linux",
+  "kernel": "7.0.0-56-generic",
+  "architecture": "x86_64",
+  "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+  "cores": 24,
+  "available_ram_bytes": 60065075200,
+  "runner_python": "3.14.3",
+  "revision": null,
+  "dirty": true,
+  "build": {
+    "runtime": "CPython 3.14.3",
+    "compiler": null,
+    "flags": null,
+    "dependencies": "stdlib",
+    "gpu": null,
+    "conditions": "serial fresh processes, CPU, default interpreter"
+  }
+}

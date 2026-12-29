@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "plan",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "framework": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "revision",
+        "language",
+        "framework"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "findings": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "baseline": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "report": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "run_id",
+        "findings",
+        "baseline",
+        "report"
+      ],
+      "additionalProperties": false
+    },
+    "objectives": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "primary",
+        "secondary"
+      ],
+      "additionalProperties": false
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "preserve_public_api": {
+          "const": true
+        },
+        "preserve_functional_behavior": {
+          "const": true
+        },
+        "require_passing_tests": {
+          "const": true
+        },
+        "allow_new_dependencies": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "preserve_public_api",
+        "preserve_functional_behavior",
+        "require_passing_tests",
+        "allow_new_dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^OPT-[0-9]{3,}$"
+          },
+          "finding_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^PERF-[0-9]{3,}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected",
+              "blocked",
+              "inconclusive"
+            ]
+          },
+          "risk": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "effort": {
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^OPT-[0-9]{3,}$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": false
+              },
+              "symbols": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": false
+              }
+            },
+            "required": [
+              "files",
+              "symbols"
+            ],
+            "additionalProperties": false
+          },
+          "problem": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "recommendation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "implementation_steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": false
+          },
+          "invariants": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": false
+          },
+          "verification": {
+            "type": "object",
+            "properties": {
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": false
+                },
+                "minItems": 1,
+                "uniqueItems": false
+              },
+              "benchmark_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^BENCH-[0-9]{3,}$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "tests",
+              "benchmark_ids"
+            ],
+            "additionalProperties": false
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "enum": [
+                    "wall_time_ms",
+                    "user_cpu_ms",
+                    "system_cpu_ms",
+                    "peak_rss_bytes",
+                    "average_rss_bytes",
+                    "allocation_count",
+                    "allocated_bytes",
+                    "retained_bytes",
+                    "gc_count",
+                    "gc_duration_ms",
+                    "throughput",
+                    "p50_latency_ms",
+                    "p95_latency_ms",
+                    "p99_latency_ms",
+                    "disk_read_bytes",
+                    "disk_write_bytes",
+                    "query_count",
+                    "gpu_allocated_bytes",
+                    "gpu_reserved_bytes"
+                  ]
+                },
+                "statistic": {
+                  "enum": [
+                    "median",
+                    "mean",
+                    "minimum",
+                    "maximum"
+                  ]
+                },
+                "operator": {
+                  "enum": [
+                    "decrease_at_least_percent",
+                    "increase_at_least_percent",
+                    "increase_at_most_percent",
+                    "decrease_at_most_percent"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "metric",
+                "statistic",
+                "operator",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rollback": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "finding_ids",
+          "title",
+          "priority",
+          "status",
+          "risk",
+          "effort",
+          "depends_on",
+          "scope",
+          "problem",
+          "recommendation",
+          "implementation_steps",
+          "invariants",
+          "verification",
+          "acceptance_criteria",
+          "rollback"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "project",
+    "review",
+    "objectives",
+    "constraints",
+    "tasks"
+  ],
+  "additionalProperties": false
+}

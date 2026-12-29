@@ -1,0 +1,60 @@
+# Performance Engineering Review
+
+## Executive Summary
+{highest impact and decision}
+
+## Scope
+{files, symbols, revisions, inputs}
+
+## Environment
+{hardware, runtime, configuration, tool availability}
+
+## Baseline Measurements
+| Metric | Median | Unit | N | Method and scope |
+|---|---|---|---|---|
+| {metric} | {value or unavailable} | {unit} | {n} | {method} |
+
+## Findings Summary
+| ID | Finding | Category | Severity | Evidence | Priority |
+|----|---------|----------|----------|----------|----------|
+| {id} | {title} | {category} | {severity} | {status} | {rank} |
+
+## Detailed Findings
+### {id} — {title}
+- Location {file, lines, symbol}
+- Severity {severity}
+- Confidence {confidence}
+- Evidence status {status}
+
+#### Problem
+{cost and frequency}
+
+#### Evidence
+{observations and artifact links}
+
+#### Root Cause
+{mechanism}
+
+#### Current Implementation
+{minimal excerpt and complexity}
+
+#### Recommended Implementation
+{change and complexity}
+
+#### Expected Impact
+{direction, assumptions, targets}
+
+#### Trade-offs
+{maintenance costs and correctness risks}
+
+#### Validation
+{test, benchmark IDs and gates}
+
+## Recommended Implementation Order
+{rank rationale and dependencies}
+
+## Limitations
+{gaps}
+
+## Conclusion
+{next action}

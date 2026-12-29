@@ -1,0 +1,21 @@
+{
+  "trial": "template",
+  "configuration": "A",
+  "fixture": "pipeline",
+  "controls": {
+    "model": null, "version": null, "effort": null, "sampling": null,
+    "prompt": null, "tools": null, "revision": null, "hardware": null,
+    "workload": null, "context_window": null, "trial_index": null, "ablation": null
+  },
+  "matched": [],
+  "false_alarms": [],
+  "extra_false_positives": 0,
+  "correctness_preserved": null,
+  "successful_optimizations": null,
+  "performance_regressions": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": null,
+  "agent_seconds": null,
+  "tool_calls": null
+}

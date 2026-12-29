@@ -1,0 +1,172 @@
+{
+  "id": "BENCH-001",
+  "config": {
+    "size": 2000000,
+    "seed": 42,
+    "iterations": 10,
+    "warmups": 3,
+    "timeout": 60,
+    "workload": "squares-v1",
+    "items": true
+  },
+  "environments": [
+    {
+      "run_id": "20261229T072719799920Z-unknown-858c0250",
+      "timestamp": "2026-12-29T07:27:19.799920+00:00",
+      "os": "Linux",
+      "kernel": "7.0.0-56-generic",
+      "architecture": "x86_64",
+      "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+      "cores": 24,
+      "available_ram_bytes": 60065075200,
+      "runner_python": "3.14.3",
+      "revision": null,
+      "dirty": true,
+      "build": {
+        "runtime": "CPython 3.14.3",
+        "compiler": null,
+        "flags": null,
+        "dependencies": "stdlib",
+        "gpu": null,
+        "conditions": "serial fresh processes, CPU, default interpreter"
+      }
+    },
+    {
+      "run_id": "20261229T072722747722Z-unknown-87ac7320",
+      "timestamp": "2026-12-29T07:27:22.747722+00:00",
+      "os": "Linux",
+      "kernel": "7.0.0-56-generic",
+      "architecture": "x86_64",
+      "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+      "cores": 24,
+      "available_ram_bytes": 59887452160,
+      "runner_python": "3.14.3",
+      "revision": null,
+      "dirty": true,
+      "build": {
+        "runtime": "CPython 3.14.3",
+        "compiler": null,
+        "flags": null,
+        "dependencies": "stdlib",
+        "gpu": null,
+        "conditions": "serial fresh processes, CPU, default interpreter"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "statistic": "median",
+      "baseline": 95008768.0,
+      "optimized": 20631552.0,
+      "delta": -74377216.0,
+      "change_percent": -78.28458106098165,
+      "improvement_percent": 78.28458106098165,
+      "status": "improved",
+      "range_percent": [
+        78.2061266874351,
+        78.33827893175074
+      ]
+    },
+    {
+      "metric": "system_cpu_ms",
+      "unit": "ms",
+      "statistic": "median",
+      "baseline": 25.076,
+      "optimized": 6.994999999999999,
+      "delta": -18.081000000000003,
+      "change_percent": -72.10480140373267,
+      "improvement_percent": 72.10480140373267,
+      "status": "unstable",
+      "range_percent": null
+    },
+    {
+      "metric": "throughput",
+      "unit": "items/s",
+      "statistic": "median",
+      "baseline": 20101552.255335644,
+      "optimized": 24322545.948727973,
+      "delta": 4220993.693392329,
+      "change_percent": 20.998346992192765,
+      "improvement_percent": 20.998346992192765,
+      "status": "unstable",
+      "range_percent": null
+    },
+    {
+      "metric": "user_cpu_ms",
+      "unit": "ms",
+      "statistic": "median",
+      "baseline": 72.21350000000001,
+      "optimized": 72.9075,
+      "delta": 0.6939999999999884,
+      "change_percent": 0.961039140880844,
+      "improvement_percent": -0.961039140880844,
+      "status": "unstable",
+      "range_percent": null
+    },
+    {
+      "metric": "wall_time_ms",
+      "unit": "ms",
+      "statistic": "median",
+      "baseline": 99.4953235,
+      "optimized": 82.266702,
+      "delta": -17.228621500000003,
+      "change_percent": -17.316011339970167,
+      "improvement_percent": 17.316011339970167,
+      "status": "unstable",
+      "range_percent": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "OPT-001",
+      "title": "Stream squares into sum",
+      "status": "inconclusive",
+      "checks": [
+        {
+          "metric": "peak_rss_bytes",
+          "statistic": "median",
+          "operator": "decrease_at_least_percent",
+          "value": 50,
+          "result": "pass",
+          "observed": {
+            "metric": "peak_rss_bytes",
+            "unit": "bytes",
+            "statistic": "median",
+            "baseline": 95008768.0,
+            "optimized": 20631552.0,
+            "delta": -74377216.0,
+            "change_percent": -78.28458106098165,
+            "improvement_percent": 78.28458106098165,
+            "status": "improved",
+            "range_percent": [
+              78.2061266874351,
+              78.33827893175074
+            ]
+          }
+        },
+        {
+          "metric": "wall_time_ms",
+          "statistic": "median",
+          "operator": "increase_at_most_percent",
+          "value": 10,
+          "result": "inconclusive",
+          "observed": {
+            "metric": "wall_time_ms",
+            "unit": "ms",
+            "statistic": "median",
+            "baseline": 99.4953235,
+            "optimized": 82.266702,
+            "delta": -17.228621500000003,
+            "change_percent": -17.316011339970167,
+            "improvement_percent": 17.316011339970167,
+            "status": "unstable",
+            "range_percent": null
+          }
+        }
+      ]
+    }
+  ],
+  "correctness": "passed"
+}

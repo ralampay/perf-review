@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261229T072719799920Z-unknown-858c0250",
+  "findings": [
+    {
+      "id": "PERF-001",
+      "title": "All squares retained until sum",
+      "category": "memory",
+      "severity": "medium",
+      "confidence": "high",
+      "evidence_status": "statically_confirmed",
+      "file": "examples/python/workload.py",
+      "line_start": 7,
+      "line_end": 9,
+      "symbol": "eager",
+      "problem": "A one-pass consumer waits for a full list.",
+      "root_cause": "Eager list construction",
+      "evidence": [
+        "Line 8 builds size integers before line 9 reduces them."
+      ],
+      "current_complexity": "O(n) time and O(n) live elements",
+      "proposed_complexity": "O(n) time and O(1) live elements",
+      "recommendation": "Stream the squares.",
+      "example": "return sum(i*i for i in range(size))",
+      "benefits": "Bound live objects",
+      "trade_offs": "Generator resume overhead",
+      "risks": "Iteration order or boundary changes",
+      "verification": "Check integer oracle then repeat squares-v1.",
+      "benchmark_ids": [
+        "BENCH-001"
+      ],
+      "priority": 1,
+      "rationale": "Single large allocation site on every call with a local change."
+    }
+  ]
+}

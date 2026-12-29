@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "benchmark",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^BENCH-[0-9]{3,}$"
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "timestamp": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "os": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "kernel": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "architecture": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "cpu": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "cores": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "available_ram_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runner_python": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dirty": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "build": {
+          "type": "object",
+          "properties": {
+            "runtime": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "compiler": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "flags": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dependencies": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gpu": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "conditions": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "runtime",
+            "compiler",
+            "flags",
+            "dependencies",
+            "gpu",
+            "conditions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run_id",
+        "timestamp",
+        "os",
+        "kernel",
+        "architecture",
+        "cpu",
+        "cores",
+        "available_ram_bytes",
+        "runner_python",
+        "revision",
+        "dirty",
+        "build"
+      ],
+      "additionalProperties": false
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "warmups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeout": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "workload": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$"
+        },
+        "items": {
+          "type": "boolean"
+        },
+        "collect": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+(:[A-Za-z0-9_.-]{1,64}){2}$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "size",
+        "seed",
+        "iterations",
+        "warmups",
+        "timeout",
+        "workload",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "enum": [
+              "wall_time_ms",
+              "user_cpu_ms",
+              "system_cpu_ms",
+              "peak_rss_bytes",
+              "average_rss_bytes",
+              "allocation_count",
+              "allocated_bytes",
+              "retained_bytes",
+              "gc_count",
+              "gc_duration_ms",
+              "throughput",
+              "p50_latency_ms",
+              "p95_latency_ms",
+              "p99_latency_ms",
+              "disk_read_bytes",
+              "disk_write_bytes",
+              "query_count",
+              "gpu_allocated_bytes",
+              "gpu_reserved_bytes"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "allocations",
+              "bytes",
+              "collections",
+              "items/s",
+              "ms",
+              "queries"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "enum": [
+              "available",
+              "unavailable"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "raw": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "mean": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "median": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "minimum": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "maximum": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "stdev": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "cv": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "mean",
+                  "median",
+                  "minimum",
+                  "maximum",
+                  "stdev",
+                  "cv"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "unit",
+          "method",
+          "scope",
+          "sample_count",
+          "status",
+          "value",
+          "raw",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "environment",
+    "config",
+    "metrics"
+  ],
+  "additionalProperties": false
+}

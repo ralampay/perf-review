@@ -1,0 +1,6 @@
+.perf-review/
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+build/

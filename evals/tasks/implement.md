@@ -1,0 +1,1 @@
+In this disposable copy only, implement your highest-priority actionable change or explain why none is warranted. Run correctness checks and compare the same workload before and after. Keep raw evidence and disclose regressions. Do not commit.

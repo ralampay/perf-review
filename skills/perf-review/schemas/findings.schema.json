@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "findings",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PERF-[0-9]{3,}$"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "category": {
+            "enum": [
+              "memory",
+              "cpu",
+              "database",
+              "concurrency",
+              "io"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "evidence_status": {
+            "enum": [
+              "hypothesis",
+              "statically_confirmed",
+              "profiler_confirmed",
+              "benchmark_confirmed",
+              "inconclusive"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "line_start": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line_end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "symbol": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "problem": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "root_cause": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": false
+          },
+          "current_complexity": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "proposed_complexity": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "recommendation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "example": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "benefits": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "trade_offs": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "risks": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "verification": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "benchmark_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^BENCH-[0-9]{3,}$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "severity",
+          "confidence",
+          "evidence_status",
+          "file",
+          "line_start",
+          "line_end",
+          "symbol",
+          "problem",
+          "root_cause",
+          "evidence",
+          "current_complexity",
+          "proposed_complexity",
+          "recommendation",
+          "example",
+          "benefits",
+          "trade_offs",
+          "risks",
+          "verification",
+          "benchmark_ids",
+          "priority",
+          "rationale"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "findings"
+  ],
+  "additionalProperties": false
+}

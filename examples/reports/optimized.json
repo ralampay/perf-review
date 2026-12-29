@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "id": "BENCH-001",
+  "environment": {
+    "run_id": "20261229T072722747722Z-unknown-87ac7320",
+    "timestamp": "2026-12-29T07:27:22.747722+00:00",
+    "os": "Linux",
+    "kernel": "7.0.0-56-generic",
+    "architecture": "x86_64",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "cores": 24,
+    "available_ram_bytes": 59887452160,
+    "runner_python": "3.14.3",
+    "revision": null,
+    "dirty": true,
+    "build": {
+      "runtime": "CPython 3.14.3",
+      "compiler": null,
+      "flags": null,
+      "dependencies": "stdlib",
+      "gpu": null,
+      "conditions": "serial fresh processes, CPU, default interpreter"
+    }
+  },
+  "config": {
+    "size": 2000000,
+    "seed": 42,
+    "iterations": 10,
+    "warmups": 3,
+    "timeout": 60,
+    "workload": "squares-v1",
+    "items": true
+  },
+  "metrics": [
+    {
+      "name": "wall_time_ms",
+      "unit": "ms",
+      "method": "perf_counter_ns",
+      "scope": "child process per launch",
+      "sample_count": 10,
+      "status": "available",
+      "value": 82.266702,
+      "raw": [
+        90.196473,
+        91.637408,
+        84.045644,
+        76.411521,
+        113.38836,
+        79.283061,
+        88.751471,
+        80.48776,
+        75.7056,
+        75.347936
+      ],
+      "summary": {
+        "mean": 85.5255234,
+        "median": 82.266702,
+        "minimum": 75.347936,
+        "maximum": 113.38836,
+        "stdev": 11.525498135235017,
+        "cv": 0.1347609190455421
+      }
+    },
+    {
+      "name": "user_cpu_ms",
+      "unit": "ms",
+      "method": "wait4",
+      "scope": "child process per launch",
+      "sample_count": 10,
+      "status": "available",
+      "value": 72.9075,
+      "raw": [
+        82.72699999999999,
+        86.21,
+        73.416,
+        67.967,
+        105.82,
+        70.77,
+        81.025,
+        70.94,
+        72.39899999999999,
+        69.776
+      ],
+      "summary": {
+        "mean": 78.10499999999999,
+        "median": 72.9075,
+        "minimum": 67.967,
+        "maximum": 105.82,
+        "stdev": 11.525514816171022,
+        "cv": 0.14756436612471702
+      }
+    },
+    {
+      "name": "system_cpu_ms",
+      "unit": "ms",
+      "method": "wait4",
+      "scope": "child process per launch",
+      "sample_count": 10,
+      "status": "available",
+      "value": 6.994999999999999,
+      "raw": [
+        6.976,
+        5.012,
+        10.057,
+        7.9959999999999996,
+        6.9879999999999995,
+        7.974,
+        7.002,
+        8.992,
+        2.9749999999999996,
+        5.056
+      ],
+      "summary": {
+        "mean": 6.9028,
+        "median": 6.994999999999999,
+        "minimum": 2.9749999999999996,
+        "maximum": 10.057,
+        "stdev": 2.084123999296694,
+        "cv": 0.30192443635867966
+      }
+    },
+    {
+      "name": "peak_rss_bytes",
+      "unit": "bytes",
+      "method": "wait4",
+      "scope": "child process per launch",
+      "sample_count": 10,
+      "status": "available",
+      "value": 20631552.0,
+      "raw": [
+        20631552,
+        20631552,
+        20631552,
+        20631552,
+        20631552,
+        20631552,
+        20631552,
+        20631552,
+        20631552,
+        20631552
+      ],
+      "summary": {
+        "mean": 20631552,
+        "median": 20631552.0,
+        "minimum": 20631552,
+        "maximum": 20631552,
+        "stdev": 0.0,
+        "cv": 0.0
+      }
+    },
+    {
+      "name": "throughput",
+      "unit": "items/s",
+      "method": "size/wall seconds",
+      "scope": "completed items per launch",
+      "sample_count": 10,
+      "status": "available",
+      "value": 24322545.948727973,
+      "raw": [
+        22173816.042673863,
+        21825148.087994806,
+        23796593.194050606,
+        26174063.463544983,
+        17638494.815517217,
+        25226069.412229177,
+        22534837.760604557,
+        24848498.70340534,
+        26418124.94716375,
+        26543527.350238234
+      ],
+      "summary": {
+        "mean": 23717917.377742253,
+        "median": 24322545.948727973,
+        "minimum": 17638494.815517217,
+        "maximum": 26543527.350238234,
+        "stdev": 2772737.383772366,
+        "cv": 0.1169047576822408
+      }
+    }
+  ]
+}
